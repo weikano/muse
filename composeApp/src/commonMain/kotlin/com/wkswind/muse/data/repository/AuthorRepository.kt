@@ -1,6 +1,10 @@
 package com.wkswind.muse.data.repository
 
+import androidx.paging.PagingConfig
+import androidx.paging.PagingData
+import androidx.paging.PagingSource
 import com.wkswind.muse.data.entities.AuthorEntity
+import kotlinx.coroutines.flow.Flow
 
 /**
  * 作者仓库接口，处理作者相关的数据库操作
@@ -12,11 +16,14 @@ interface AuthorRepository {
     suspend fun getAllAuthors(): List<AuthorEntity>
     
     /**
-     * 分页获取作者
-     * @param page 页码，从1开始
-     * @param pageSize 每页数量
+     * 获取作者分页数据（使用Paging 3）
      */
-    suspend fun getAuthors(page: Int, pageSize: Int): Pagination<AuthorEntity>
+    fun getAuthorsPagingData(pagingConfig: PagingConfig = PagingConfig(pageSize = 20)): Flow<PagingData<AuthorEntity>>
+    
+    /**
+     * 获取作者分页数据源
+     */
+    fun getAuthorsPagingSource(): PagingSource<Int, AuthorEntity>
     
     /**
      * 根据ID获取作者

@@ -1,6 +1,10 @@
 package com.wkswind.muse.data.repository
 
+import androidx.paging.PagingConfig
+import androidx.paging.PagingData
+import androidx.paging.PagingSource
 import com.wkswind.muse.data.entities.WorksEntity
+import kotlinx.coroutines.flow.Flow
 
 /**
  * 作品仓库接口，处理作品相关的数据库操作
@@ -12,11 +16,14 @@ interface WorksRepository {
     suspend fun getAllWorks(): List<WorksEntity>
     
     /**
-     * 分页获取作品
-     * @param page 页码，从1开始
-     * @param pageSize 每页数量
+     * 获取作品分页数据（使用Paging 3）
      */
-    suspend fun getWorks(page: Int, pageSize: Int): Pagination<WorksEntity>
+    fun getWorksPagingData(pagingConfig: PagingConfig = PagingConfig(pageSize = 20)): Flow<PagingData<WorksEntity>>
+    
+    /**
+     * 获取作品分页数据源
+     */
+    fun getWorksPagingSource(): PagingSource<Int, WorksEntity>
     
     /**
      * 根据ID获取作品
@@ -31,12 +38,16 @@ interface WorksRepository {
     suspend fun getWorksByAuthorId(authorId: Int): List<WorksEntity>
     
     /**
-     * 根据作者ID分页获取作品
+     * 根据作者ID获取作品分页数据（使用Paging 3）
      * @param authorId 作者ID
-     * @param page 页码，从1开始
-     * @param pageSize 每页数量
      */
-    suspend fun getWorksByAuthorId(authorId: Int, page: Int, pageSize: Int): Pagination<WorksEntity>
+    fun getWorksByAuthorIdPagingData(authorId: Int, pagingConfig: PagingConfig = PagingConfig(pageSize = 20)): Flow<PagingData<WorksEntity>>
+    
+    /**
+     * 根据作者ID获取作品分页数据源
+     * @param authorId 作者ID
+     */
+    fun getWorksByAuthorIdPagingSource(authorId: Int): PagingSource<Int, WorksEntity>
     
     /**
      * 根据朝代获取作品
@@ -45,10 +56,14 @@ interface WorksRepository {
     suspend fun getWorksByDynasty(dynasty: String): List<WorksEntity>
     
     /**
-     * 根据朝代分页获取作品
+     * 根据朝代获取作品分页数据（使用Paging 3）
      * @param dynasty 朝代名称
-     * @param page 页码，从1开始
-     * @param pageSize 每页数量
      */
-    suspend fun getWorksByDynasty(dynasty: String, page: Int, pageSize: Int): Pagination<WorksEntity>
+    fun getWorksByDynastyPagingData(dynasty: String, pagingConfig: PagingConfig = PagingConfig(pageSize = 20)): Flow<PagingData<WorksEntity>>
+    
+    /**
+     * 根据朝代获取作品分页数据源
+     * @param dynasty 朝代名称
+     */
+    fun getWorksByDynastyPagingSource(dynasty: String): PagingSource<Int, WorksEntity>
 }
