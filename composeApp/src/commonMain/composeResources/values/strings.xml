@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- TabBar 文本 -->
+    <string name="tabbar_excerpts">摘录</string>
+    <string name="tabbar_discover">发现</string>
+    <string name="tabbar_library">文库</string>
+    
+    <!-- 界面标题 -->
+    <string name="title_excerpts">我的摘录</string>
+    <string name="title_discover">发现精彩</string>
+    <string name="title_library">文库</string>
+    
+    <!-- 占位文本 -->
+    <string name="placeholder_excerpts">这里将显示您的摘录内容</string>
+    <string name="placeholder_discover">这里将为您推荐精彩内容</string>
+    <string name="placeholder_library">这里将显示文库内容</string>
+</resources>

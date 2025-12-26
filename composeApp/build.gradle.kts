@@ -41,6 +41,14 @@ kotlin {
             //paging3
             implementation(libs.androidx.paging.compose)
             implementation(libs.androidx.paging.common)
+
+
+
+            // Voyager navigation
+            implementation(libs.voyager.core)
+            implementation(libs.voyager.navigator)
+            implementation(libs.voyager.tabNavigator)
+            implementation(libs.voyager.transitions)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
