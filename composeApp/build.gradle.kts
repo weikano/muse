@@ -38,9 +38,11 @@ kotlin {
             implementation(libs.androidx.lifecycle.runtimeCompose)
             implementation(libs.androidx.room.runtime)
             implementation(libs.androidx.room.sqlite)
+            implementation(libs.androidx.datastore)
+            implementation(libs.androidx.datastore.preferences.core)
             //paging3
             implementation(libs.androidx.paging.compose)
-            implementation(libs.androidx.paging.common)
+
 
             implementation(libs.compose.materialicon.extend)
 
@@ -57,6 +59,7 @@ kotlin {
             implementation(compose.desktop.currentOs)
             implementation(libs.kotlinx.coroutinesSwing)
             implementation(libs.sqlite.jdbc)
+            implementation(libs.androidx.datastore)
         }
     }
 }
