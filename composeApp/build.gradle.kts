@@ -42,7 +42,7 @@ kotlin {
             implementation(libs.androidx.paging.compose)
             implementation(libs.androidx.paging.common)
 
-
+            implementation(libs.compose.materialicon.extend)
 
             // Voyager navigation
             implementation(libs.voyager.core)

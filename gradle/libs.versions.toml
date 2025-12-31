@@ -22,6 +22,7 @@ kotlin = "2.3.0"
 kotlinx-coroutines = "1.10.2"
 sqlite-jdbc = "3.51.1.0"
 voyager = "1.1.0-beta03"
+composeMaterialIcons = "1.7.3"
 
 [libraries]
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
@@ -48,6 +49,7 @@ voyager-core = { module = "cafe.adriel.voyager:voyager-core", version.ref = "voy
 voyager-navigator = { module = "cafe.adriel.voyager:voyager-navigator", version.ref = "voyager" }
 voyager-tabNavigator = { module = "cafe.adriel.voyager:voyager-tab-navigator", version.ref = "voyager" }
 voyager-transitions = { module = "cafe.adriel.voyager:voyager-transitions", version.ref = "voyager" }
+compose-materialicon-extend = { module = "org.jetbrains.compose.material:material-icons-extended", version.ref = "composeMaterialIcons" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }

@@ -1,9 +1,14 @@
 package com.wkswind.muse
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import cafe.adriel.voyager.navigator.tab.Tab
@@ -18,11 +23,25 @@ import org.jetbrains.compose.ui.tooling.preview.Preview
 
 // 定义TabBar的标签页
 enum class MuseTabScreen(
-    val title: String
+    val title: String,
+    val selectedIcon: @Composable () -> Unit,
+    val unselectedIcon: @Composable () -> Unit
 ) : Tab {
-    Excerpts(Strings.tabbar_excerpts),
-    Discover(Strings.tabbar_discover),
-    Library(Strings.tabbar_library);
+    Excerpts(
+        title = Strings.tabbar_excerpts,
+        selectedIcon = { Icon(Icons.Filled.EditNote, contentDescription = Strings.tabbar_excerpts) },
+        unselectedIcon = { Icon(Icons.Outlined.EditNote, contentDescription = Strings.tabbar_excerpts) }
+    ),
+    Discover(
+        title = Strings.tabbar_discover,
+        selectedIcon = { Icon(Icons.Filled.Explore, contentDescription = Strings.tabbar_discover) },
+        unselectedIcon = { Icon(Icons.Outlined.Explore, contentDescription = Strings.tabbar_discover) }
+    ),
+    Library(
+        title = Strings.tabbar_library,
+        selectedIcon = { Icon(Icons.Filled.Book, contentDescription = Strings.tabbar_library) },
+        unselectedIcon = { Icon(Icons.Outlined.Book, contentDescription = Strings.tabbar_library) }
+    );
 
     @Composable
     override fun Content() {
@@ -43,48 +62,68 @@ enum class MuseTabScreen(
         }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 @Preview
-fun App() {
-    AppTheme {
+fun App(isDarkTheme: Boolean = false, onThemeChange: () -> Unit = {}, onClose: () -> Unit = {}) {
+    AppTheme(useDarkTheme = isDarkTheme) {
         // 使用Voyager的TabNavigator
         TabNavigator(tab = MuseTabScreen.Excerpts) { tabNavigator ->
             Scaffold(
-                bottomBar = {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .navigationBarsPadding()
-                            .padding(4.dp),
-                        horizontalArrangement = Arrangement.SpaceEvenly
-                    ) {
-                        MuseTabScreen.values().forEach { tab ->
-                            Button(
-                                modifier = Modifier
-                                    .padding(4.dp),
-                                onClick = {
-                                    // 切换到选中的标签
-                                    tabNavigator.current = tab
-                                },
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = if (tabNavigator.current == tab) {
-                                        MaterialTheme.colorScheme.primary
+                topBar = {
+                    TopAppBar(
+                        colors = TopAppBarDefaults.topAppBarColors(
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            titleContentColor = MaterialTheme.colorScheme.onPrimary,
+                            actionIconContentColor = MaterialTheme.colorScheme.onPrimary
+                        ),
+                        title = {
+                            Text("muse")
+                        },
+                        actions = {
+                            // 主题切换按钮
+                            IconButton(onClick = onThemeChange) {
+                                Icon(
+                                    imageVector = if (isDarkTheme) {
+                                        Icons.Filled.LightMode
                                     } else {
-                                        MaterialTheme.colorScheme.surfaceVariant
+                                        Icons.Filled.DarkMode
                                     },
-                                    contentColor = if (tabNavigator.current == tab) {
-                                        MaterialTheme.colorScheme.onPrimary
+                                    contentDescription = if (isDarkTheme) {
+                                        "切换到浅色主题"
                                     } else {
-                                        MaterialTheme.colorScheme.onSurfaceVariant
+                                        "切换到深色主题"
                                     }
-                                ),
-                                shape = MaterialTheme.shapes.extraSmall
-                            ) {
-                                Text(
-                                    text = tab.title,
-                                    textAlign = TextAlign.Center
                                 )
                             }
+                            
+                            IconButton(onClick = onClose) {
+                                Icon(
+                                    imageVector = Icons.Filled.Close,
+                                    contentDescription = "关闭应用"
+                                )
+                            }
+                        }
+                    )
+                },
+                bottomBar = {
+                    NavigationBar(
+                        modifier = Modifier.navigationBarsPadding()
+                    ) {
+                        MuseTabScreen.values().forEach { tab ->
+                            NavigationBarItem(
+                                selected = tabNavigator.current == tab,
+                                onClick = { tabNavigator.current = tab },
+                                icon = {
+                                    if (tabNavigator.current == tab) {
+                                        tab.selectedIcon()
+                                    } else {
+                                        tab.unselectedIcon()
+                                    }
+                                },
+                                label = { Text(tab.title) },
+                                alwaysShowLabel = true
+                            )
                         }
                     }
                 }
